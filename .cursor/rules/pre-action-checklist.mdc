@@ -1,0 +1,18 @@
+---
+description: Mandatory checklist the agent must verify before writing or editing any code
+alwaysApply: true
+---
+
+# Pre-Action Checklist
+
+Before writing or editing any code, verify compliance with all workspace rules. Do not skip this step.
+
+## Before every code change
+
+1. **Constants** — Is this a new constant, timeout, config value, or shared string? It must go in `src/utils/constants.ts`. Never define constants in test files, data providers, or page objects.
+2. **Existing helpers** — Before writing a new function, search `src/utils/` and data providers for an existing equivalent. Do not duplicate logic that already exists.
+3. **Code style** — Arrow functions only. No `any`. Use explicit types and interfaces for domain data.
+4. **File types** — `.ts` or `.spec.ts` only. No `.js` source files.
+5. **Formatting** — Single quotes, trailing commas, 100 print width, LF line endings.
+
+Catch violations **before** writing code, not after.

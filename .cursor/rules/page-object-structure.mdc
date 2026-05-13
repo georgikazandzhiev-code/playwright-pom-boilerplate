@@ -1,0 +1,14 @@
+---
+description: Page objects must declare locators first, then methods
+globs: "**/*.page.ts"
+alwaysApply: false
+---
+
+# Page Object Structure
+
+Page objects must follow a strict order: **locators first, then methods**.
+
+1. **Locators (top)** — getters and methods that return `Locator` or `Page`.
+2. **Methods (below)** — actions and assertions (`clickXxx`, `assertXxx`, etc.).
+
+Do not interleave locators and methods.

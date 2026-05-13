@@ -1,0 +1,9 @@
+---
+description: Test tagging conventions for suite tags
+globs: "**/*.spec.ts"
+alwaysApply: false
+---
+
+# Test Tagging
+
+Every UI test should declare a **suite tag** on the `test()` call (e.g. `{ tag: '@sanity' }`). Prefer `@sanity` for read-only smoke checks; use `@e2e` for full flows that create data (and clean up).

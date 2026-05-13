@@ -1,0 +1,9 @@
+---
+description: Methods in page objects and utils should carry JSDoc
+globs: ["**/*.page.ts", "src/utils/**/*.ts"]
+alwaysApply: false
+---
+
+# JSDoc on Methods
+
+Every **non-trivial** public method on page objects should have a short JSDoc block with `@param` / `@returns` when helpful. Locator getters do not require JSDoc if names are self-explanatory.

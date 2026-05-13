@@ -1,0 +1,9 @@
+---
+description: Test data must come from data providers, not hardcoded in specs
+globs: ["**/*.spec.ts", "src/ui/data-providers/**/*.ts"]
+alwaysApply: false
+---
+
+# Test Data via Data Providers
+
+Never hardcode variable test data in `.spec.ts`. Use factories in `src/ui/data-providers/` and import shared literals from `@utils/constants`.

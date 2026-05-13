@@ -1,0 +1,21 @@
+---
+description: Tests must use page objects only; no locators or assertion logic in specs
+globs: "**/*.spec.ts"
+alwaysApply: false
+---
+
+# Page Objects Only – No Locators or Logic in Tests
+
+**Spec files must not contain locators or assertion logic.** All selectors, interactions, and assertions belong in page objects.
+
+## Rules for spec files
+
+- **No locators in tests**: Do not use `page.locator()`, `page.getByText()`, `page.getByTestId()`, `page.getByRole()`, or any other locator API in spec files.
+- **No assertion logic in tests**: Do not use `expect(locator).toBeVisible()` on locators in specs. Use page object methods like `assertXxx()` instead.
+- **Tests orchestrate only**: Specs call page object methods in sequence.
+
+## Page object responsibilities
+
+- Define all locators (getters, methods returning `Locator`).
+- Implement all assertions (`assertXxx()` methods).
+- Implement all interaction logic (clicks, fills, hovers, etc.).

@@ -1,0 +1,19 @@
+---
+description: All constants must live in src/utils/constants.ts, never in data providers or tests
+alwaysApply: true
+---
+
+# Constants Must Live in `src/utils/constants.ts`
+
+All shared constants (strings, numbers, enums, config objects) must be defined in `src/utils/constants.ts` and imported from there. **Never** define constants directly in data providers, page objects, or test files.
+
+## What belongs in data providers
+
+- Interfaces for test data shapes
+- Factory functions that generate test data
+- Data providers **import** constants from `@utils/constants`, never re-export or duplicate them
+
+## What belongs in tests
+
+- Test flow orchestration only
+- Tests import data from data providers; page objects perform assertions

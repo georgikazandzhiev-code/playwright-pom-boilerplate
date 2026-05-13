@@ -1,0 +1,38 @@
+---
+description: Boilerplate layout, commands, and POM conventions for this repo
+alwaysApply: true
+---
+
+# Playwright POM boilerplate — overview
+
+This repo is a **TypeScript Playwright** template using **Page Object Model** with **fixtures** (no `PageManager`). Reference inspiration: [pw-framework](https://github.com/SlavinaP23/pw-framework); this project uses **per-page fixtures** in `src/ui/fixtures.ts` instead.
+
+## Structure
+
+- **`src/tests/`** — `.spec.ts` files only (UI flows under `src/tests/ui/`).
+- **`src/ui/pages/`** — Page objects (`*.page.ts`): locators first, then methods; assertions encapsulated in page objects.
+- **`src/ui/fixtures.ts`** — Extends Playwright `test` with page object fixtures (e.g. `homePage`). Add new pages here; do not instantiate page objects in specs with `new`.
+- **`src/ui/data-providers/`** — Test data factories; import shared strings from `@utils/constants`, never duplicate literals.
+- **`src/utils/constants.ts`** — All shared constants, timeouts, stable strings.
+- **`src/utils/env.ts`** — Helpers like `requiredEnv` for configuration.
+
+## Environment
+
+- Copy `.env.example` to `.env`. Optional `BASE_URL` (defaults to `https://playwright.dev` in `playwright.config.ts`).
+
+## Commands
+
+- `npm test` / `npm run test:ui` — run Playwright tests.
+- `npm run test:sanity` — grep `@sanity`.
+- `npm run typecheck` — TypeScript strict check.
+- `npm run format` — Prettier.
+
+## File extensions
+
+Use **`.ts`** and **`.spec.ts`** only for source and tests.
+
+## Code style
+
+- **Arrow functions** for helpers and page object methods.
+- **No `any`** — explicit types and interfaces.
+- **Prettier**: single quotes, trailing commas, print width 100 (see `.prettierrc.json`).

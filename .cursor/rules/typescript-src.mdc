@@ -1,0 +1,11 @@
+---
+description: TypeScript conventions for src/
+globs: "src/**/*.ts"
+alwaysApply: false
+---
+
+# TypeScript (src/)
+
+- Arrow functions for helpers and module-level callables.
+- No `any`; prefer explicit interfaces for structured data.
+- Keep side effects and I/O in page objects or small utils, not in specs.

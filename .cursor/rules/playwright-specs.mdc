@@ -1,0 +1,13 @@
+---
+description: Playwright test structure for this boilerplate
+globs: "**/*.spec.ts"
+alwaysApply: false
+---
+
+# Playwright Spec Conventions
+
+- Specs live under **`src/tests/`** with **`.spec.ts`** extension (`testDir: './src/tests'`).
+- Import **`test`** from **`../../ui/fixtures`** (or correct relative path), not raw `@playwright/test`, so fixtures (page objects) are available.
+- **Arrow functions only** in spec helpers. No `any`.
+- **No blank lines inside** a single `test(...)` callback body (keep statements contiguous).
+- **Test titles** start with a capital letter.

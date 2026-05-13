@@ -1,0 +1,20 @@
+---
+description: Page objects must be provided via fixtures, not instantiated in tests
+globs: ["**/*.spec.ts", "src/ui/fixtures.ts"]
+alwaysApply: false
+---
+
+# Page Objects via Fixtures
+
+**Do not instantiate page objects in tests with `new SomePage(page)`.** Register page objects in **`src/ui/fixtures.ts`** and consume them as fixtures.
+
+## Requirements
+
+- **Primary pages**: Add a fixture that creates the page from `page` (or an `authenticatedPage` fixture if you add auth). Tests receive the page object directly (e.g. `homePage`).
+- **Popup / dynamic pages**: Add a **factory fixture** `createXxxPage: async ({}, use) => { await use((p: Page) => new XxxPage(p)); }` and call it with the popup `Page`.
+
+## Avoid
+
+```typescript
+const home = new HomePage(page); // ❌ do not construct in the spec
+```
